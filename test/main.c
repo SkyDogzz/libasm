@@ -388,6 +388,89 @@ void run_ft_atoi_base() {
         printf(GREEN "no errors in ft_atoi_base\n" RESET);
 }
 
+void run_ft_list_push_front() {
+    int values[] = {10, 20, 30};
+    t_list* list = NULL;
+    size_t errors = 0;
+
+    pid_t child = fork();
+    if (child == -1) {
+        printf(RED BOLD "[KO] " RESET "| null begin_list | fork failed\n");
+        errors++;
+    } else if (child == 0) {
+        ft_list_push_front(NULL, &values[0]);
+        _exit(0);
+    } else {
+        int status;
+        if (waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0)
+            printf(GREEN BOLD "[OK] " RESET "| null begin_list handled safely\n");
+        else {
+            printf(RED BOLD "[KO] " RESET "| null begin_list handled safely\n");
+            errors++;
+        }
+    }
+
+    ft_list_push_front(&list, &values[0]);
+    if (list == NULL || list->data != &values[0] || list->next != NULL) {
+        printf(RED BOLD "[KO] " RESET "| push into empty list\n");
+        errors++;
+    } else {
+        printf(GREEN BOLD "[OK] " RESET "| push into empty list\n");
+    }
+
+    ft_list_push_front(&list, &values[1]);
+    ft_list_push_front(&list, &values[2]);
+    if (list == NULL || list->data != &values[2] || list->next == NULL || list->next->data != &values[1] ||
+        list->next->next == NULL || list->next->next->data != &values[0] || list->next->next->next != NULL) {
+        printf(RED BOLD "[KO] " RESET "| pushes prepend nodes in order\n");
+        errors++;
+    } else {
+        printf(GREEN BOLD "[OK] " RESET "| pushes prepend nodes in order\n");
+    }
+
+    ft_list_push_front(&list, NULL);
+    if (list == NULL || list->data != NULL || list->next == NULL || list->next->data != &values[2]) {
+        printf(RED BOLD "[KO] " RESET "| null data is stored in a new front node\n");
+        errors++;
+    } else {
+        printf(GREEN BOLD "[OK] " RESET "| null data is stored in a new front node\n");
+    }
+
+    while (list != NULL) {
+        t_list* next = list->next;
+        free(list);
+        list = next;
+    }
+
+    if (errors)
+        printf(RED "%zu errors in ft_list_push_front\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_list_push_front\n" RESET);
+}
+
+void run_ft_list_size() {
+    int values[] = {10, 20, 30};
+    t_list nodes[3] = {{&values[0], &nodes[1]}, {&values[1], &nodes[2]}, {&values[2], NULL}};
+    size_t errors = 0;
+    const unsigned int expected[] = {0, 1, 2, 3};
+    t_list* heads[] = {NULL, &nodes[2], &nodes[1], &nodes[0]};
+
+    for (size_t i = 0; i < sizeof(expected) / sizeof(expected[0]); i++) {
+        unsigned int actual = ft_list_size(heads[i]);
+        if (actual == expected[i])
+            printf(GREEN BOLD "[OK] " RESET "| list size: expected %u, got %u\n", expected[i], actual);
+        else {
+            printf(RED BOLD "[KO] " RESET "| list size: expected %u, got %u\n", expected[i], actual);
+            errors++;
+        }
+    }
+
+    if (errors)
+        printf(RED "%zu errors in ft_list_size\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_list_size\n" RESET);
+}
+
 void run_all_tests() {
     printf(BOLD "\nft_strlen\n" RESET);
     printf("------------------------------------------------------\n");
@@ -430,6 +513,16 @@ void run_all_tests() {
     printf(BOLD "ft_atoi_base\n" RESET);
     printf("------------------------------------------------------\n");
     run_ft_atoi_base();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_list_push_front\n" RESET);
+    printf("------------------------------------------------------\n");
+    run_ft_list_push_front();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_list_size\n" RESET);
+    printf("------------------------------------------------------\n");
+    run_ft_list_size();
     printf("------------------------------------------------------\n\n");
 }
 
