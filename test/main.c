@@ -81,6 +81,44 @@ void run_ft_strcpy() {
         printf(GREEN "no errors in ft_strcpy\n" RESET);
 }
 
+void run_ft_strdup() {
+    const char* strs[] = {
+        "",
+        "hello",
+        "Libasm",
+        "Assembly yourself!",
+        "leading and trailing spaces  ",
+        "\ttab\tseparated\ttext",
+        "line one\nline two",
+        "!@#$%^&*()_+-=[]{};':,./<>?",
+        NULL
+    };
+    size_t i = 0, errors = 0;
+
+    while (strs[i]) {
+        char* expected = strdup(strs[i]);
+        char* actual = ft_strdup(strs[i]);
+
+        if (expected == NULL || actual == NULL) {
+            printf(RED BOLD "[KO] " RESET "| allocation failed for input '%s'\n", strs[i]);
+            errors++;
+        } else if (strcmp(expected, actual) == 0 && actual != strs[i]) {
+            printf(GREEN BOLD "[OK] " RESET "| %-22s | duplicate matches\n", strs[i][0] ? strs[i] : "(empty)");
+        } else {
+            printf(RED BOLD "[KO] " RESET "| %-22s | expected: '%s', got: '%s'\n",
+                   strs[i][0] ? strs[i] : "(empty)", expected, actual);
+            errors++;
+        }
+        free(expected);
+        free(actual);
+        i++;
+    }
+    if (errors)
+        printf(RED "%zu errors in ft_strdup\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_strdup\n" RESET);
+}
+
 void run_ft_strcmp() {
     const char* pairs[][2] = {
         {"", ""},
@@ -331,6 +369,13 @@ void run_all_tests() {
     printf("     | %-22s | %s\n", "Input", "Result");
     printf("------------------------------------------------------\n");
     run_ft_strcpy();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_strdup\n" RESET);
+    printf("------------------------------------------------------\n");
+    printf("     | %-22s | %s\n", "Input", "Result");
+    printf("------------------------------------------------------\n");
+    run_ft_strdup();
     printf("------------------------------------------------------\n\n");
 
     printf(BOLD "ft_strcmp\n" RESET);
