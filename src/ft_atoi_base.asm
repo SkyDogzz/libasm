@@ -10,7 +10,8 @@ ft_isspace:
     cmp     rdi, 9
     jb      .false
     cmp     rdi, 13
-    ja      .false              ; is not space if not between 9 and 13
+    ja      .false              ; is not space if not between 9 and
+                                            ; 13
 
 .true:
     mov     rax, 1
@@ -91,7 +92,8 @@ does_repeat:    ; (rdi = address base str + index)
     push    r12
     mov     al, byte [rdi]      ; char to check for
 
-    mov     ecx, 1              ; start counter at 1 (dont check the first char)
+    mov     ecx, 1              ; start counter at 1 (dont check the
+                                            ; first char)
 .loop:
     mov     r12b, byte [rdi + rcx]
     cmp     r12b, 0             ; if end reached, didnt find repeat
@@ -154,7 +156,8 @@ is_base_valid:    ; (rdi = address base str)
 
 .end:
     pop     r13
-    pop     r12                 ; pop restore caller r12 and reallign stack
+    pop     r12                 ; pop restore caller r12 and
+                                            ; reallign stack
 
     pop     rbp                 ; restore stack frame
     ret
@@ -207,7 +210,33 @@ ft_atoi_base:
     mov     r15, 1              ; sign
 
 ; TODO: skip whitespace
-; TODO: handle signs
+.loop_whitespace:
+    movzx   edi, byte [r12]
+    call    ft_isspace
+    cmp     rax, 1
+    jnz     .done_whitespace
+    inc     r12
+    jmp     .loop_whitespace
+
+.done_whitespace:
+
+    ; TODO: handle signs
+    cmp     byte [r12], '-'
+    jz      .minus
+
+    cmp     byte [r12], '+'
+    jz      .plus
+    jmp     .sign_end
+
+.minus:
+    mov     r15, -1
+    inc     r12
+    jmp     .sign_end
+
+.plus:
+    inc     r12
+
+.sign_end:
 
 .loop:
     cmp     byte [r12], 0
