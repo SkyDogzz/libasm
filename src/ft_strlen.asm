@@ -3,14 +3,14 @@ global ft_strlen
 section .text
 
 ft_strlen:
-    mov ecx, ecx
+    xor ecx, ecx
 
 .loop:
     cmp byte [rdi + rcx], 0
-    jz  .end
+    jz  .done
     inc rcx
     jmp .loop
 
-.end:
+.done:
     mov rax, rcx
     ret

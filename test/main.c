@@ -78,6 +78,47 @@ void run_ft_strcpy() {
         printf(GREEN "no errors in ft_strcpy\n" RESET);
 }
 
+void run_ft_strcmp() {
+    const char* pairs[][2] = {
+        {"", ""},
+        {"hello", "hello"},
+        {"hello", "hell"},
+        {"hell", "hello"},
+        {"abc", "abd"},
+        {"abd", "abc"},
+        {"space here", "space here"},
+        {"tab\there", "tab\there"},
+        {"line\none", "line\ntwo"},
+        {"!@#$", "!@%$"},
+        {"A", "a"},
+        {"", "x"},
+        {"x", ""},
+        {NULL, NULL}
+    };
+    size_t i = 0, errors = 0;
+
+    while (pairs[i][0]) {
+        int expected = strcmp(pairs[i][0], pairs[i][1]);
+        int actual = ft_strcmp(pairs[i][0], pairs[i][1]);
+        int expected_sign = (expected > 0) - (expected < 0);
+        int actual_sign = (actual > 0) - (actual < 0);
+
+        if (expected_sign == actual_sign) {
+            printf(GREEN BOLD "[OK] " RESET "| '%s' vs '%s' | sign: %2d\n",
+                pairs[i][0], pairs[i][1], actual_sign);
+        } else {
+            printf(RED BOLD "[KO] " RESET "| '%s' vs '%s' | libc: %2d | ft: %2d\n",
+                pairs[i][0], pairs[i][1], expected_sign, actual_sign);
+            errors++;
+        }
+        i++;
+    }
+    if (errors)
+        printf(RED "%zu errors in ft_strcmp\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_strcmp\n" RESET);
+}
+
 void run_all_tests() {
     printf(BOLD "\nft_strlen\n" RESET);
     printf("------------------------------------------------------\n");
@@ -91,6 +132,13 @@ void run_all_tests() {
     printf("     | %-22s | %s\n", "Input", "Result");
     printf("------------------------------------------------------\n");
     run_ft_strcpy();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_strcmp\n" RESET);
+    printf("------------------------------------------------------\n");
+    printf("     | %-18s | %-18s | %s\n", "String 1", "String 2", "Result");
+    printf("------------------------------------------------------\n");
+    run_ft_strcmp();
     printf("------------------------------------------------------\n\n");
 }
 

@@ -6,8 +6,8 @@ ft_strcpy:
     xor ecx, ecx
 
 .loop:
-    cmp byte [rsi + rcx], 0
     mov al, byte [rsi + rcx]
+    cmp al, 0
     jz  .done
     mov [rdi + rcx], al
     inc rcx

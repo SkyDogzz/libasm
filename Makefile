@@ -5,8 +5,8 @@ NASM := nasm
 CC := gcc
 AR := ar
 
-NASMFLAGS := -f elf64
-CFLAGS := -Wall -Wextra -Werror -Itest
+NASMFLAGS := -f elf64 -F dwarf -g
+CFLAGS := -Wall -Wextra -Werror -Itest -g3
 
 SRC_DIR := src
 OBJ_DIR := obj
