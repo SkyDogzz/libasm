@@ -1,6 +1,11 @@
 #ifndef LIBASM__H
 #define LIBASM__H
 
+#define GREEN "\033[32m"
+#define RED "\033[31m"
+#define BOLD "\033[1m"
+#define RESET "\033[0m"
+
 #include <sys/types.h>
 
 typedef struct s_list {
@@ -8,8 +13,8 @@ typedef struct s_list {
     struct s_list* next;
 } t_list;
 
-// TODO; size_t ft_strlen(const char* str);
-// TODO; char* ft_strcpy(char* dst, const char* src);
+size_t ft_strlen(const char* str);
+char* ft_strcpy(char* dst, const char* src);
 // TODO; int ft_strcmp(const char* s1, const char* s2);
 // TODO; ssize_t ft_write(int fd, const void* buf, size_t count);
 // TODO; ssize_t ft_read(int fd, void* buf, size_t count);
