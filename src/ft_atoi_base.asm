@@ -122,7 +122,7 @@ is_base_valid:    ; (rdi = address base str)
 
     call    ft_strlen
     cmp     rax, 1
-    jng     .error              ; if ft_strlen(rdi) <= 1 ret false
+    jbe     .error              ; if ft_strlen(rdi) <= 1 ret false
 
     xor     r13d, r13d
 .loop:
@@ -159,28 +159,87 @@ is_base_valid:    ; (rdi = address base str)
     pop     rbp                 ; restore stack frame
     ret
 
+
+find_in_base:
+    xor     ecx, ecx
+
+.loop:
+    cmp     byte [rsi + rcx], 0
+    jz      .not_found
+
+    cmp     byte [rsi + rcx], dil
+    jz      .found
+
+    inc     rcx
+    jmp     .loop
+
+.found:
+    mov     rax, rcx
+    ret
+
+.not_found:
+    mov     rax, -1
+    ret
+
 ft_atoi_base:
-    ; int ft_atoi_base(char* str, char* base);
     push    rbp
     mov     rbp, rsp
     push    r12
     push    r13
+    push    r14
+    push    r15
+    sub     rsp, 16
 
-    mov     r12, rdi
-    mov     r13, rsi
+    mov     r12, rdi            ; string pointer
+    mov     r13, rsi            ; base pointer
 
     mov     rdi, r13
     call    is_base_valid
-    cmp     rax, 0
+    test    eax, eax
     jz      .error
-    mov     rax, 1
+
+    mov     qword [rsp], 0      ; result
+
+    mov     rdi, r13
+    call    ft_strlen
+    mov     r14, rax            ; base length
+
+    mov     r15, 1              ; sign
+
+; TODO: skip whitespace
+; TODO: handle signs
+
+.loop:
+    cmp     byte [r12], 0
+    jz      .done
+
+    movzx   edi, byte [r12]
+    mov     rsi, r13
+    call    find_in_base
+
+    cmp     rax, -1
+    je      .done
+
+    mov     rdx, [rsp]
+    imul    rdx, r14
+    add     rdx, rax
+    mov     [rsp], rdx
+
+    inc     r12
+    jmp     .loop
+
+.done:
+    mov     rax, [rsp]
+    imul    rax, r15
     jmp     .end
 
 .error:
-    mov     rax, 0
-    jmp     .end
+    xor     eax, eax
 
 .end:
+    add     rsp, 16
+    pop     r15
+    pop     r14
     pop     r13
     pop     r12
     pop     rbp
