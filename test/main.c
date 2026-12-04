@@ -356,6 +356,53 @@ void run_ft_read() {
         printf(GREEN "no errors in ft_read\n" RESET);
 }
 
+void run_ft_atoi_base() {
+    struct s_atoi_case {
+        const char *str;
+        const char *base;
+        int expected;
+    } cases[] = {
+        {"0", "01", 0},
+        {"1", "01", 1},
+        {"101", "01", 5},
+        {"42", "0123456789", 42},
+        {"2A", "0123456789ABCDEF", 42},
+        {"-2A", "0123456789ABCDEF", -42},
+        {"+2A", "0123456789ABCDEF", 42},
+        {"  \t-2Axyz", "0123456789ABCDEF", -42},
+        {"--2A", "0123456789ABCDEF", 0},
+        {"2G", "0123456789ABCDEF", 2},
+        {"", "0123456789", 0},
+        {"123", "", 0},
+        {"123", "0", 0},
+        {"123", "001", 0},
+        {"123", "01+", 0},
+        {"123", "01-", 0},
+        {"123", "01 ", 0},
+        {"123", "01\t", 0},
+        {"123", "01\n", 0},
+        {NULL, NULL, 0}
+    };
+    size_t i = 0, errors = 0;
+
+    while (cases[i].str != NULL) {
+        int actual = ft_atoi_base((char *)cases[i].str, (char *)cases[i].base);
+        if (actual == cases[i].expected) {
+            printf(GREEN BOLD "[OK] " RESET "| '%s' base '%s' | result: %d\n",
+                cases[i].str, cases[i].base, actual);
+        } else {
+            printf(RED BOLD "[KO] " RESET "| '%s' base '%s' | expected: %d | got: %d\n",
+                cases[i].str, cases[i].base, cases[i].expected, actual);
+            errors++;
+        }
+        i++;
+    }
+    if (errors)
+        printf(RED "%zu errors in ft_atoi_base\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_atoi_base\n" RESET);
+}
+
 void run_all_tests() {
     printf(BOLD "\nft_strlen\n" RESET);
     printf("------------------------------------------------------\n");
@@ -393,6 +440,11 @@ void run_all_tests() {
     printf(BOLD "ft_read\n" RESET);
     printf("------------------------------------------------------\n");
     run_ft_read();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_atoi_base\n" RESET);
+    printf("------------------------------------------------------\n");
+    run_ft_atoi_base();
     printf("------------------------------------------------------\n\n");
 }
 
