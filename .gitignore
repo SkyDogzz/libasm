@@ -1,0 +1,4 @@
+obj/
+libasm.a
+test/libasm_test
+compile_commands.json

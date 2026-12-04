@@ -1,0 +1,43 @@
+NAME := libasm.a
+TEST := test/libasm_test
+
+NASM := nasm
+CC := gcc
+AR := ar
+
+NASMFLAGS := -f elf64
+CFLAGS := -Wall -Wextra -Werror -Itest
+
+SRC_DIR := src
+OBJ_DIR := obj
+TEST_SRC := test/main.c
+
+ASM_SRC := $(wildcard $(SRC_DIR)/*.asm)
+OBJ := $(patsubst $(SRC_DIR)/%.asm,$(OBJ_DIR)/%.o,$(ASM_SRC))
+
+.PHONY: all test clean fclean re
+
+all: $(NAME)
+
+$(NAME): $(OBJ)
+	$(AR) rcs $@ $^
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.asm | $(OBJ_DIR)
+	$(NASM) $(NASMFLAGS) $< -o $@
+
+$(OBJ_DIR):
+	mkdir -p $@
+
+$(TEST): $(TEST_SRC) $(NAME)
+	$(CC) $(CFLAGS) $< -L. -lasm -o $@
+
+test: $(TEST)
+	./$(TEST)
+
+clean:
+	rm -rf $(OBJ_DIR)
+
+fclean: clean
+	rm -f $(NAME) $(TEST)
+
+re: fclean all
