@@ -1,5 +1,5 @@
-#include <stdio.h>
 #include <errno.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
@@ -8,19 +8,17 @@
 #include "libasm.h"
 
 void run_ft_strlen() {
-    const char* strs[] = {
-        "",
-        "hello",
-        "Libasm",
-        "Assembly yourself!",
-        "leading and trailing spaces  ",
-        "\ttab\tseparated\ttext",
-        "line one\nline two",
-        "\r\n",
-        "!@#$%^&*()_+-=[]{};':,./<>?",
-        "spaces   tabs\t and newline\n",
-        NULL
-    };
+    const char* strs[] = {"",
+                          "hello",
+                          "Libasm",
+                          "Assembly yourself!",
+                          "leading and trailing spaces  ",
+                          "\ttab\tseparated\ttext",
+                          "line one\nline two",
+                          "\r\n",
+                          "!@#$%^&*()_+-=[]{};':,./<>?",
+                          "spaces   tabs\t and newline\n",
+                          NULL};
 
     int i = 0;
     size_t res[2], errors = 0;
@@ -45,19 +43,17 @@ void run_ft_strlen() {
 }
 
 void run_ft_strcpy() {
-    const char* strs[] = {
-        "",
-        "hello",
-        "Libasm",
-        "Assembly yourself!",
-        "leading and trailing spaces  ",
-        "\ttab\tseparated\ttext",
-        "line one\nline two",
-        "\r\n",
-        "!@#$%^&*()_+-=[]{};':,./<>?",
-        "spaces   tabs\t and newline\n",
-        NULL
-    };
+    const char* strs[] = {"",
+                          "hello",
+                          "Libasm",
+                          "Assembly yourself!",
+                          "leading and trailing spaces  ",
+                          "\ttab\tseparated\ttext",
+                          "line one\nline two",
+                          "\r\n",
+                          "!@#$%^&*()_+-=[]{};':,./<>?",
+                          "spaces   tabs\t and newline\n",
+                          NULL};
     size_t i = 0, errors = 0;
 
     while (strs[i]) {
@@ -82,17 +78,15 @@ void run_ft_strcpy() {
 }
 
 void run_ft_strdup() {
-    const char* strs[] = {
-        "",
-        "hello",
-        "Libasm",
-        "Assembly yourself!",
-        "leading and trailing spaces  ",
-        "\ttab\tseparated\ttext",
-        "line one\nline two",
-        "!@#$%^&*()_+-=[]{};':,./<>?",
-        NULL
-    };
+    const char* strs[] = {"",
+                          "hello",
+                          "Libasm",
+                          "Assembly yourself!",
+                          "leading and trailing spaces  ",
+                          "\ttab\tseparated\ttext",
+                          "line one\nline two",
+                          "!@#$%^&*()_+-=[]{};':,./<>?",
+                          NULL};
     size_t i = 0, errors = 0;
 
     while (strs[i]) {
@@ -105,8 +99,8 @@ void run_ft_strdup() {
         } else if (strcmp(expected, actual) == 0 && actual != strs[i]) {
             printf(GREEN BOLD "[OK] " RESET "| %-22s | duplicate matches\n", strs[i][0] ? strs[i] : "(empty)");
         } else {
-            printf(RED BOLD "[KO] " RESET "| %-22s | expected: '%s', got: '%s'\n",
-                   strs[i][0] ? strs[i] : "(empty)", expected, actual);
+            printf(RED BOLD "[KO] " RESET "| %-22s | expected: '%s', got: '%s'\n", strs[i][0] ? strs[i] : "(empty)",
+                   expected, actual);
             errors++;
         }
         free(expected);
@@ -120,22 +114,20 @@ void run_ft_strdup() {
 }
 
 void run_ft_strcmp() {
-    const char* pairs[][2] = {
-        {"", ""},
-        {"hello", "hello"},
-        {"hello", "hell"},
-        {"hell", "hello"},
-        {"abc", "abd"},
-        {"abd", "abc"},
-        {"space here", "space here"},
-        {"tab\there", "tab\there"},
-        {"line\none", "line\ntwo"},
-        {"!@#$", "!@%$"},
-        {"A", "a"},
-        {"", "x"},
-        {"x", ""},
-        {NULL, NULL}
-    };
+    const char* pairs[][2] = {{"", ""},
+                              {"hello", "hello"},
+                              {"hello", "hell"},
+                              {"hell", "hello"},
+                              {"abc", "abd"},
+                              {"abd", "abc"},
+                              {"space here", "space here"},
+                              {"tab\there", "tab\there"},
+                              {"line\none", "line\ntwo"},
+                              {"!@#$", "!@%$"},
+                              {"A", "a"},
+                              {"", "x"},
+                              {"x", ""},
+                              {NULL, NULL}};
     size_t i = 0, errors = 0;
 
     while (pairs[i][0]) {
@@ -145,11 +137,10 @@ void run_ft_strcmp() {
         int actual_sign = (actual > 0) - (actual < 0);
 
         if (expected_sign == actual_sign) {
-            printf(GREEN BOLD "[OK] " RESET "| '%s' vs '%s' | sign: %2d\n",
-                pairs[i][0], pairs[i][1], actual_sign);
+            printf(GREEN BOLD "[OK] " RESET "| '%s' vs '%s' | sign: %2d\n", pairs[i][0], pairs[i][1], actual_sign);
         } else {
-            printf(RED BOLD "[KO] " RESET "| '%s' vs '%s' | libc: %2d | ft: %2d\n",
-                pairs[i][0], pairs[i][1], expected_sign, actual_sign);
+            printf(RED BOLD "[KO] " RESET "| '%s' vs '%s' | libc: %2d | ft: %2d\n", pairs[i][0], pairs[i][1],
+                   expected_sign, actual_sign);
             errors++;
         }
         i++;
@@ -178,15 +169,14 @@ void run_ft_write() {
     close(pipefd[1]);
     ssize_t bytes_read = read(pipefd[0], buffer, sizeof(buffer) - 1);
     close(pipefd[0]);
-    if (bytes_read >= 0)
-        buffer[bytes_read] = '\0';
+    if (bytes_read >= 0) buffer[bytes_read] = '\0';
 
-    if (actual == (ssize_t)(sizeof(message) - 1) && bytes_read == actual &&
-        strcmp(buffer, message) == 0 && actual_errno == EDOM) {
+    if (actual == (ssize_t)(sizeof(message) - 1) && bytes_read == actual && strcmp(buffer, message) == 0 &&
+        actual_errno == EDOM) {
         printf(GREEN BOLD "[OK] " RESET "| pipe write | return: %zd | errno unchanged\n", actual);
     } else {
-        printf(RED BOLD "[KO] " RESET "| pipe write | return: %zd | bytes: %zd | errno: %d\n",
-            actual, bytes_read, actual_errno);
+        printf(RED BOLD "[KO] " RESET "| pipe write | return: %zd | bytes: %zd | errno: %d\n", actual, bytes_read,
+               actual_errno);
         errors++;
     }
 
@@ -199,8 +189,8 @@ void run_ft_write() {
     if (libc_result == -1 && actual == -1 && actual_errno == libc_errno) {
         printf(GREEN BOLD "[OK] " RESET "| invalid fd | return: %zd | errno: %d\n", actual, actual_errno);
     } else {
-        printf(RED BOLD "[KO] " RESET "| invalid fd | libc: %zd/%d | ft: %zd/%d\n",
-            libc_result, libc_errno, actual, actual_errno);
+        printf(RED BOLD "[KO] " RESET "| invalid fd | libc: %zd/%d | ft: %zd/%d\n", libc_result, libc_errno, actual,
+               actual_errno);
         errors++;
     }
 
@@ -216,8 +206,7 @@ void run_ft_write() {
         if (actual == 0 && actual_errno == EDOM) {
             printf(GREEN BOLD "[OK] " RESET "| zero-byte write | return: 0 | errno unchanged\n");
         } else {
-            printf(RED BOLD "[KO] " RESET "| zero-byte write | return: %zd | errno: %d\n",
-                actual, actual_errno);
+            printf(RED BOLD "[KO] " RESET "| zero-byte write | return: %zd | errno: %d\n", actual, actual_errno);
             errors++;
         }
     }
@@ -228,7 +217,7 @@ void run_ft_write() {
         errors++;
     } else if (child == 0) {
         errno = 0;
-        (void)ft_write(STDOUT_FILENO, (const void *)1, 1);
+        (void)ft_write(STDOUT_FILENO, (const void*)1, 1);
         _exit(errno == EFAULT ? 0 : 1);
     } else {
         int status;
@@ -276,8 +265,8 @@ void run_ft_read() {
     if (actual == (ssize_t)(sizeof(message) - 1) && strcmp(buffer, message) == 0 && actual_errno == EDOM) {
         printf(GREEN BOLD "[OK] " RESET "| pipe read | return: %zd | content matches | errno unchanged\n", actual);
     } else {
-        printf(RED BOLD "[KO] " RESET "| pipe read | return: %zd | content: '%s' | errno: %d\n",
-            actual, buffer, actual_errno);
+        printf(RED BOLD "[KO] " RESET "| pipe read | return: %zd | content: '%s' | errno: %d\n", actual, buffer,
+               actual_errno);
         errors++;
     }
 
@@ -307,8 +296,8 @@ void run_ft_read() {
     if (libc_result == -1 && actual == -1 && actual_errno == libc_errno) {
         printf(GREEN BOLD "[OK] " RESET "| invalid fd | return: %zd | errno: %d\n", actual, actual_errno);
     } else {
-        printf(RED BOLD "[KO] " RESET "| invalid fd | libc: %zd/%d | ft: %zd/%d\n",
-            libc_result, libc_errno, actual, actual_errno);
+        printf(RED BOLD "[KO] " RESET "| invalid fd | libc: %zd/%d | ft: %zd/%d\n", libc_result, libc_errno, actual,
+               actual_errno);
         errors++;
     }
 
@@ -332,7 +321,7 @@ void run_ft_read() {
             errors++;
         } else if (child == 0) {
             errno = 0;
-            (void)ft_read(invalid_pipe[0], (void *)1, 1);
+            (void)ft_read(invalid_pipe[0], (void*)1, 1);
             _exit(errno == EFAULT ? 0 : 1);
         } else {
             int status;
@@ -347,8 +336,7 @@ void run_ft_read() {
             }
         }
     }
-    if (invalid_pipe[0] >= 0)
-        close(invalid_pipe[0]);
+    if (invalid_pipe[0] >= 0) close(invalid_pipe[0]);
 
     if (errors)
         printf(RED "%zu errors in ft_read\n" RESET, errors);
@@ -358,41 +346,38 @@ void run_ft_read() {
 
 void run_ft_atoi_base() {
     struct s_atoi_case {
-        const char *str;
-        const char *base;
+        const char* str;
+        const char* base;
         int expected;
-    } cases[] = {
-        {"0", "01", 0},
-        {"1", "01", 1},
-        {"101", "01", 5},
-        {"42", "0123456789", 42},
-        {"2A", "0123456789ABCDEF", 42},
-        {"-2A", "0123456789ABCDEF", -42},
-        {"+2A", "0123456789ABCDEF", 42},
-        {"  \t-2Axyz", "0123456789ABCDEF", -42},
-        {"--2A", "0123456789ABCDEF", 0},
-        {"2G", "0123456789ABCDEF", 2},
-        {"", "0123456789", 0},
-        {"123", "", 0},
-        {"123", "0", 0},
-        {"123", "001", 0},
-        {"123", "01+", 0},
-        {"123", "01-", 0},
-        {"123", "01 ", 0},
-        {"123", "01\t", 0},
-        {"123", "01\n", 0},
-        {NULL, NULL, 0}
-    };
+    } cases[] = {{"0", "01", 0},
+                 {"1", "01", 1},
+                 {"101", "01", 5},
+                 {"42", "0123456789", 42},
+                 {"2A", "0123456789ABCDEF", 42},
+                 {"-2A", "0123456789ABCDEF", -42},
+                 {"+2A", "0123456789ABCDEF", 42},
+                 {"  \t-2Axyz", "0123456789ABCDEF", -42},
+                 {"--2A", "0123456789ABCDEF", 0},
+                 {"2G", "0123456789ABCDEF", 2},
+                 {"", "0123456789", 0},
+                 {"123", "", 0},
+                 {"123", "0", 0},
+                 {"123", "001", 0},
+                 {"123", "01+", 0},
+                 {"123", "01-", 0},
+                 {"123", "01 ", 0},
+                 {"123", "01\t", 0},
+                 {"123", "01\n", 0},
+                 {NULL, NULL, 0}};
     size_t i = 0, errors = 0;
 
     while (cases[i].str != NULL) {
-        int actual = ft_atoi_base((char *)cases[i].str, (char *)cases[i].base);
+        int actual = ft_atoi_base((char*)cases[i].str, (char*)cases[i].base);
         if (actual == cases[i].expected) {
-            printf(GREEN BOLD "[OK] " RESET "| '%s' base '%s' | result: %d\n",
-                cases[i].str, cases[i].base, actual);
+            printf(GREEN BOLD "[OK] " RESET "| '%s' base '%s' | result: %d\n", cases[i].str, cases[i].base, actual);
         } else {
-            printf(RED BOLD "[KO] " RESET "| '%s' base '%s' | expected: %d | got: %d\n",
-                cases[i].str, cases[i].base, cases[i].expected, actual);
+            printf(RED BOLD "[KO] " RESET "| '%s' base '%s' | expected: %d | got: %d\n", cases[i].str, cases[i].base,
+                   cases[i].expected, actual);
             errors++;
         }
         i++;

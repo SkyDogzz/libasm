@@ -15,7 +15,7 @@ TEST_SRC := test/main.c
 ASM_SRC := $(wildcard $(SRC_DIR)/*.asm)
 OBJ := $(patsubst $(SRC_DIR)/%.asm,$(OBJ_DIR)/%.o,$(ASM_SRC))
 
-.PHONY: all test clean fclean re
+.PHONY: all test gdb clean fclean re
 
 all: $(NAME)
 
@@ -33,6 +33,9 @@ $(TEST): $(TEST_SRC) $(NAME)
 
 test: $(TEST)
 	./$(TEST)
+
+gdb: $(TEST)
+	gdb ./$(TEST)
 
 clean:
 	rm -rf $(OBJ_DIR)

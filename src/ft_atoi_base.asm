@@ -4,13 +4,13 @@ global ft_atoi_base
 section .text
 
 ft_isspace:
-    cmp     rdi, 20             ; space
+    cmp     rdi, ' '
     jz      .true
 
-    cmp     rdi, 8
+    cmp     rdi, 9
     jb      .false
-    cmp     rdi, 12
-    ja      .false              ; is not space if not between 8 and 12
+    cmp     rdi, 13
+    ja      .false              ; is not space if not between 9 and 13
 
 .true:
     mov     rax, 1
@@ -70,6 +70,8 @@ is_valid_char:    ; (rdi = address base str + index)
     cmp     rax, 1
     jz      .error              ; char invalid if '-' or '+'
 
+    jmp     .valid
+
 .error:
     mov     rax, 0
     jmp     .end
@@ -101,10 +103,12 @@ does_repeat:    ; (rdi = address base str + index)
 
 .done:
     mov     rax, 0
+    pop     r12
     ret
 
 .repeat:
     mov     rax, 1
+    pop     r12
     ret
 
 is_base_valid:    ; (rdi = address base str)
@@ -112,7 +116,7 @@ is_base_valid:    ; (rdi = address base str)
     mov     rbp, rsp            ; save caller stack frame
 
     push    r12
-    sub     rsp, 8              ; save r12 for use and realign stack
+    push    r13
 
     mov     r12, rdi            ; save rdi in r12
 
@@ -120,21 +124,21 @@ is_base_valid:    ; (rdi = address base str)
     cmp     rax, 1
     jng     .error              ; if ft_strlen(rdi) <= 1 ret false
 
-    xor     ecx, ecx
+    xor     r13d, r13d
 .loop:
-    mov     rdi, r12            ; get rdi from r12 (address base str)
-    mov     dil, byte [rdi + rcx]
+    cmp     byte [r12 + r13], 0
+    jz      .done
+    lea     rdi, [r12 + r13]
     call    is_valid_char
     cmp     rax, 0
     jz      .error
 
-    mov     rdi, r12            ; get rdi from r12 (address base str)
-    mov     rdi, [rdi + rcx]
+    lea     rdi, [r12 + r13]
     call    does_repeat
     cmp     rax, 0
     jnz     .error
 
-    inc     rcx
+    inc     r13
     jmp     .loop
 
 .done:
@@ -149,7 +153,7 @@ is_base_valid:    ; (rdi = address base str)
     jmp     .end                ; good base
 
 .end:
-    add     rsp, 8
+    pop     r13
     pop     r12                 ; pop restore caller r12 and reallign stack
 
     pop     rbp                 ; restore stack frame
@@ -159,7 +163,13 @@ ft_atoi_base:
     ; int ft_atoi_base(char* str, char* base);
     push    rbp
     mov     rbp, rsp
+    push    r12
+    push    r13
 
+    mov     r12, rdi
+    mov     r13, rsi
+
+    mov     rdi, r13
     call    is_base_valid
     cmp     rax, 0
     jz      .error
@@ -171,5 +181,7 @@ ft_atoi_base:
     jmp     .end
 
 .end:
+    pop     r13
+    pop     r12
     pop     rbp
     ret
