@@ -18,7 +18,7 @@ ft_strdup:
     mov     rdi, rax
 
     call    malloc wrt ..plt
-    cmp     rax, 0
+    test    rax, rax
     jz      .zero
     mov     r13, rax
 

@@ -9,7 +9,7 @@ ft_list_push_front:
     push    r12
     push    r13
 
-    cmp     rdi, 0
+    test    rdi, rdi
     jz      .end
 
 
@@ -18,7 +18,7 @@ ft_list_push_front:
 
     mov     rdi, 16
     call    malloc wrt ..plt
-    cmp     rax, 0
+    test    rax, rax
     jz      .end
 
     mov     [rax], r13

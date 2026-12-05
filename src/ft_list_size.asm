@@ -6,7 +6,7 @@ ft_list_size:
     xor eax, eax
 
 .loop:
-    cmp rdi, 0
+    test rdi, rdi
     jz  .done
 
     inc eax

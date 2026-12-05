@@ -14,11 +14,11 @@ ft_isspace:
                                             ; 13
 
 .true:
-    mov     rax, 1
+    mov     eax, 1
     ret
 
 .false:
-    mov     rax, 0
+    xor     eax, eax
     ret
 
 ft_issign:    ; just check if char is '-' or '+'
@@ -27,11 +27,11 @@ ft_issign:    ; just check if char is '-' or '+'
     cmp     rdi, '+'
     jz      .true
 
-    mov     rax, 0
+    xor     eax, eax
     ret
 
 .true:
-    mov     rax, 1
+    mov     eax, 1
     ret
 
 ft_isprint:    ; printable are from 32 to 126
@@ -40,11 +40,11 @@ ft_isprint:    ; printable are from 32 to 126
     cmp     rdi, 126
     ja      .false
 
-    mov     rax, 1
+    mov     eax, 1
     ret
 
 .false:
-    mov     rax, 0
+    xor     eax, eax
     ret
 
 is_valid_char:    ; (rdi = address base str + index)
@@ -74,11 +74,11 @@ is_valid_char:    ; (rdi = address base str + index)
     jmp     .valid
 
 .error:
-    mov     rax, 0
+    xor     eax, eax
     jmp     .end
 
 .valid:
-    mov     rax, 1
+    mov     eax, 1
     jmp     .end
 
 .end:
@@ -104,12 +104,12 @@ does_repeat:    ; (rdi = address base str + index)
     jmp     .loop
 
 .done:
-    mov     rax, 0
+    xor     eax, eax
     pop     r12
     ret
 
 .repeat:
-    mov     rax, 1
+    mov     eax, 1
     pop     r12
     ret
 
@@ -132,12 +132,12 @@ is_base_valid:    ; (rdi = address base str)
     jz      .done
     lea     rdi, [r12 + r13]
     call    is_valid_char
-    cmp     rax, 0
+    test    rax, rax
     jz      .error
 
     lea     rdi, [r12 + r13]
     call    does_repeat
-    cmp     rax, 0
+    test    rax, rax
     jnz     .error
 
     inc     r13
@@ -147,11 +147,11 @@ is_base_valid:    ; (rdi = address base str)
     jmp     .valid              ; not jmp yet, base is good
 
 .error:
-    mov     rax, 0
+    xor     eax, eax
     jmp     .end                ; wrong base
 
 .valid:
-    mov     rax, 1
+    mov     eax, 1
     jmp     .end                ; good base
 
 .end:

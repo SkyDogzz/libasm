@@ -8,11 +8,11 @@ ft_list_remove_if:
     mov     rbp, rsp
     sub     rsp, 48
 
-    cmp     rdi, 0
+    test    rdi, rdi
     jz      .end
-    cmp     edx, 0
+    test    rdx, rdx
     jz      .end
-    cmp     rcx, 0
+    test    rcx, rcx
     jz      .end
 
     mov     [rsp], rdi         ; link
@@ -23,7 +23,7 @@ ft_list_remove_if:
 .loop:
     mov     rax, [rsp]         ; link
     mov     rax, [rax]         ; *link
-    cmp     rax, 0
+    test    rax, rax
     jz      .end
 
     mov     [rsp + 8], rax     ; node = *link
@@ -32,7 +32,7 @@ ft_list_remove_if:
     mov     rsi, [rsp + 32]    ; data_ref
     call    [rsp + 16]         ; cmp(node->data, data_ref)
 
-    cmp     rax, 0
+    test    eax, eax
     jnz     .dont_free
 
 .free:

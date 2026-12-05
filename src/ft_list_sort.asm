@@ -7,11 +7,11 @@ ft_list_sort:
     mov     rbp, rsp
     sub     rsp, 48
 
-    cmp     rdi, 0
+    test    rdi, rdi
     jz      .end
     cmp     qword [rdi], 0
     jz      .end
-    cmp     rsi, 0
+    test    rsi, rsi
     jz      .end
 
     mov     [rsp + 32], rdi    ; begin_list
@@ -30,7 +30,7 @@ ft_list_sort:
     mov     rax, [rsp + 16]    ; actual
     mov     rdx, [rax + 8]     ; actual->next
 
-    cmp     rdx, 0
+    test    rdx, rdx
     jz      .end_compare
 
     mov     [rsp + 24], rdx    ; next = actual->next

@@ -5,19 +5,19 @@ section .text
 
 ft_write:
     sub     rsp, 8
-    mov     rax, 1
+    mov     eax, 1
     ; rdi, rsi, rdx already setted
     syscall
 
     cmp     rax, 0
-    jl      .error
-    jmp     .end
+    jge     .end
 
 .error:
     neg     rax
-    mov     rdi, rax
+    mov     [rsp], eax
     call    __errno_location wrt ..plt
-    mov     [rax], rdi
+    mov     edx, [rsp]
+    mov     [rax], edx
     mov     rax, -1
 
 .end:

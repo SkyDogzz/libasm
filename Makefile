@@ -10,7 +10,7 @@ CFLAGS := -Wall -Wextra -Werror -Itest -g3
 
 SRC_DIR := src
 OBJ_DIR := obj
-TEST_SRC := test/main.c
+TEST_SRC := $(wildcard test/*.c)
 
 ASM_SRC := $(wildcard $(SRC_DIR)/*.asm)
 C_SRC := $(wildcard $(SRC_DIR)/*.c)
@@ -33,8 +33,8 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 $(OBJ_DIR):
 	mkdir -p $@
 
-$(TEST): $(TEST_SRC) $(NAME)
-	$(CC) $(CFLAGS) $< -L. -lasm -o $@
+$(TEST): $(TEST_SRC) $(wildcard test/*.h) $(NAME)
+	$(CC) $(CFLAGS) $(TEST_SRC) -L. -lasm -o $@
 
 test: $(TEST)
 	./$(TEST)
