@@ -38,6 +38,23 @@
 //     } while (changed);
 // }
 
+// void ft_list_remove_if(t_list** begin_list, void* data_ref, int (*cmp)(void* data, void* data_ref),
+//                        void (*free_fct)(void* data)) {
+//     if (begin_list == NULL || cmp == NULL || free_fct == NULL) return;
+//
+//     t_list** link = begin_list;
+//     while (*link != NULL) {
+//         t_list* node = *link;
+//         if (cmp(node->data, data_ref) == 0) {
+//             *link = node->next;
+//             free_fct(node->data);
+//             free(node);
+//         } else {
+//             link = &node->next;
+//         }
+//     }
+// }
+
 void run_ft_strlen() {
     const char* strs[] = {"",
                           "hello",
@@ -597,6 +614,110 @@ void run_ft_list_sort() {
         printf(GREEN "no errors in ft_list_sort\n" RESET);
 }
 
+static size_t remove_if_free_calls;
+
+static void record_remove_if_free(void* data) {
+    (void)data;
+    remove_if_free_calls++;
+}
+
+static t_list* make_heap_list(const int* values, size_t count) {
+    t_list* head = NULL;
+    t_list** tail = &head;
+
+    for (size_t i = 0; i < count; i++) {
+        t_list* node = malloc(sizeof(*node));
+        if (node == NULL) {
+            while (head != NULL) {
+                t_list* next = head->next;
+                free(head);
+                head = next;
+            }
+            return NULL;
+        }
+        node->data = (void*)&values[i];
+        node->next = NULL;
+        *tail = node;
+        tail = &node->next;
+    }
+    return head;
+}
+
+static int run_remove_if_case(const char* label, const int* input, size_t input_count, int target, const int* expected,
+                              size_t expected_count, size_t expected_free_calls) {
+    t_list* head = make_heap_list(input, input_count);
+    if (input_count != 0 && head == NULL) {
+        printf(RED BOLD "[KO] " RESET "| %s | allocation failed\n", label);
+        return 0;
+    }
+
+    remove_if_free_calls = 0;
+    ft_list_remove_if(&head, &target, compare_int_data, record_remove_if_free);
+    int passed = list_matches_values(head, expected, expected_count) && remove_if_free_calls == expected_free_calls;
+
+    while (head != NULL) {
+        t_list* next = head->next;
+        free(head);
+        head = next;
+    }
+
+    printf("%s" BOLD "[%s] " RESET "| %s\n", passed ? GREEN : RED, passed ? "OK" : "KO", label);
+    return passed;
+}
+
+void run_ft_list_remove_if() {
+    size_t errors = 0;
+
+    t_list* empty = NULL;
+    int target = 2;
+
+    pid_t child = fork();
+    if (child == -1) {
+        printf(RED BOLD "[KO] " RESET "| null begin_list | fork failed\n");
+        errors++;
+    } else if (child == 0) {
+        ft_list_remove_if(NULL, &target, compare_int_data, record_remove_if_free);
+        _exit(0);
+    } else {
+        int status;
+        if (waitpid(child, &status, 0) == child && WIFEXITED(status) && WEXITSTATUS(status) == 0)
+            printf(GREEN BOLD "[OK] " RESET "| null begin_list handled safely\n");
+        else {
+            printf(RED BOLD "[KO] " RESET "| null begin_list handled safely\n");
+            errors++;
+        }
+    }
+
+    remove_if_free_calls = 0;
+    ft_list_remove_if(&empty, &target, compare_int_data, record_remove_if_free);
+    if (empty == NULL && remove_if_free_calls == 0)
+        printf(GREEN BOLD "[OK] " RESET "| remove from empty list\n");
+    else {
+        printf(RED BOLD "[KO] " RESET "| remove from empty list\n");
+        errors++;
+    }
+
+    if (!run_remove_if_case("empty input stays empty", NULL, 0, target, NULL, 0, 0)) errors++;
+
+    const int values[] = {2, 1, 3, 4};
+    const int expected_remove_head[] = {1, 3, 4};
+    const int expected_remove_middle[] = {2, 3, 4};
+    const int expected_remove_tail[] = {2, 1, 3};
+    const int expected_remove_all[] = {1, 3, 4};
+    const int duplicates[] = {2, 1, 3, 2, 4, 2};
+
+    if (!run_remove_if_case("no matching value leaves list unchanged", values, 4, 9, values, 4, 0)) errors++;
+    if (!run_remove_if_case("remove matching head", values, 4, 2, expected_remove_head, 3, 1)) errors++;
+    if (!run_remove_if_case("remove matching middle", values, 4, 1, expected_remove_middle, 3, 1)) errors++;
+    if (!run_remove_if_case("remove matching tail", values, 4, 4, expected_remove_tail, 3, 1)) errors++;
+    if (!run_remove_if_case("remove all duplicate matches", duplicates, 6, 2, expected_remove_all, 3, 3)) errors++;
+
+    if (errors)
+        printf(RED "%zu errors in ft_list_remove_if\n" RESET, errors);
+    else
+        printf(GREEN "no errors in ft_list_remove_if\n" RESET);
+}
+
 void run_all_tests() {
     printf(BOLD "\nft_strlen\n" RESET);
     printf("------------------------------------------------------\n");
@@ -654,6 +775,11 @@ void run_all_tests() {
     printf(BOLD "ft_list_sort\n" RESET);
     printf("------------------------------------------------------\n");
     run_ft_list_sort();
+    printf("------------------------------------------------------\n\n");
+
+    printf(BOLD "ft_list_remove_if\n" RESET);
+    printf("------------------------------------------------------\n");
+    run_ft_list_remove_if();
     printf("------------------------------------------------------\n\n");
 }
 
