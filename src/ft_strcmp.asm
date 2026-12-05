@@ -15,7 +15,6 @@ ft_strcmp:
     jmp     .loop
 
 .done:
-.done:
     movzx   eax, byte [rdi + rcx]
     movzx   edx, byte [rsi + rcx]
     sub     eax, edx

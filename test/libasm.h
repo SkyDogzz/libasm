@@ -1,5 +1,5 @@
-#ifndef LIBASM__H
-#define LIBASM__H
+#ifndef LIBASM_H
+#define LIBASM_H
 
 #define GREEN "\033[32m"
 #define RED "\033[31m"

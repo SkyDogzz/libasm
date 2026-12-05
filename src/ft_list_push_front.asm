@@ -16,7 +16,7 @@ ft_list_push_front:
     mov     r12, rdi
     mov     r13, rsi
 
-    mov     rdi, 16
+    mov     edi, 16
     call    malloc wrt ..plt
     test    rax, rax
     jz      .end

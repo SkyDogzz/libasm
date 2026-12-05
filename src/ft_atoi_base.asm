@@ -21,96 +21,43 @@ ft_isspace:
     xor     eax, eax
     ret
 
-ft_issign:    ; just check if char is '-' or '+'
-    cmp     rdi, '-'
-    jz      .true
-    cmp     rdi, '+'
-    jz      .true
-
-    xor     eax, eax
-    ret
-
-.true:
-    mov     eax, 1
-    ret
-
-ft_isprint:    ; printable are from 32 to 126
-    cmp     rdi, 32
-    jb      .false
-    cmp     rdi, 126
-    ja      .false
-
-    mov     eax, 1
-    ret
-
-.false:
-    xor     eax, eax
-    ret
-
 is_valid_char:    ; (rdi = address base str + index)
-    push    rbp
-    mov     rbp, rsp
-
-    push    r12
-    sub     rsp, 8
-
-    mov     r12b, byte [rdi]    ; load char
-
-    movzx   rdi, r12b
-    call    ft_isprint
-    cmp     rax, 1
-    jnz     .error              ; char invalid if not printable
-
-    movzx   rdi, r12b
-    call    ft_isspace
-    cmp     rax, 1
-    jz      .error              ; char invalid if whitespace
-
-    movzx   rdi, r12b
-    call    ft_issign
-    cmp     rax, 1
-    jz      .error              ; char invalid if '-' or '+'
-
-    jmp     .valid
+    movzx   eax, byte [rdi]
+    cmp     eax, ' '
+    jbe     .error              ; space or nonprintable control character
+    cmp     eax, 126
+    ja      .error              ; outside printable ASCII
+    cmp     eax, '+'
+    je      .error
+    cmp     eax, '-'
+    je      .error
+    mov     eax, 1
+    ret
 
 .error:
     xor     eax, eax
-    jmp     .end
-
-.valid:
-    mov     eax, 1
-    jmp     .end
-
-.end:
-    add     rsp, 8
-    pop     r12
-
-    pop     rbp
     ret
 
 does_repeat:    ; (rdi = address base str + index)
-    push    r12
     mov     al, byte [rdi]      ; char to check for
 
     mov     ecx, 1              ; start counter at 1 (dont check the
                                             ; first char)
 .loop:
-    mov     r12b, byte [rdi + rcx]
-    cmp     r12b, 0             ; if end reached, didnt find repeat
+    mov     dl, byte [rdi + rcx]
+    cmp     dl, 0               ; if end reached, didnt find repeat
     jz      .done
-    cmp     al, r12b
+    cmp     al, dl
     jz      .repeat
     inc     rcx
     jmp     .loop
 
 .done:
     xor     eax, eax
-    pop     r12
     ret
 
 .repeat:
     mov     eax, 1
-    pop     r12
     ret
 
 is_base_valid:    ; (rdi = address base str)
@@ -121,10 +68,6 @@ is_base_valid:    ; (rdi = address base str)
     push    r13
 
     mov     r12, rdi            ; save rdi in r12
-
-    call    ft_strlen
-    cmp     rax, 1
-    jbe     .error              ; if ft_strlen(rdi) <= 1 ret false
 
     xor     r13d, r13d
 .loop:
@@ -144,15 +87,13 @@ is_base_valid:    ; (rdi = address base str)
     jmp     .loop
 
 .done:
-    jmp     .valid              ; not jmp yet, base is good
+    cmp     r13, 2
+    jb      .error              ; base needs at least two characters
+    mov     eax, 1
+    jmp     .end
 
 .error:
     xor     eax, eax
-    jmp     .end                ; wrong base
-
-.valid:
-    mov     eax, 1
-    jmp     .end                ; good base
 
 .end:
     pop     r13
@@ -209,18 +150,16 @@ ft_atoi_base:
 
     mov     r15, 1              ; sign
 
-; TODO: skip whitespace
 .loop_whitespace:
     movzx   edi, byte [r12]
     call    ft_isspace
-    cmp     rax, 1
-    jnz     .done_whitespace
+    test    eax, eax
+    jz      .done_whitespace
     inc     r12
     jmp     .loop_whitespace
 
 .done_whitespace:
 
-    ; TODO: handle signs
     cmp     byte [r12], '-'
     jz      .minus
 
