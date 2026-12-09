@@ -42,6 +42,7 @@ static size_t run_all_tests(void) {
     errors += run_ft_read();
     printf("------------------------------------------------------\n\n");
 
+#ifdef BONUS_TESTS
     printf(BOLD "ft_atoi_base\n" RESET);
     printf("------------------------------------------------------\n");
     errors += run_ft_atoi_base();
@@ -66,6 +67,7 @@ static size_t run_all_tests(void) {
     printf("------------------------------------------------------\n");
     errors += run_ft_list_remove_if();
     printf("------------------------------------------------------\n\n");
+#endif
     return errors;
 }
 

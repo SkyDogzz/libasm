@@ -21,10 +21,23 @@ Build the static library:
 make
 ```
 
+This builds the mandatory functions. To include the bonus functions in
+`libasm.a`, use:
+
+```sh
+make bonus
+```
+
 Build and run the test program:
 
 ```sh
 make test
+```
+
+Run the full suite, including bonus tests, with:
+
+```sh
+make test_bonus
 ```
 
 To remove generated objects, the library, and the test executable, run

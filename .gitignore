@@ -1,4 +1,5 @@
 obj/
 libasm.a
 test/libasm_test
+test/libasm_test_bonus
 compile_commands.json
