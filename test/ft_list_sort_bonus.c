@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "tests.h"
+#include "tests_bonus.h"
 #include "common.h"
 
 static int run_sort_case(const char* label, const int* input, const int* expected, size_t count, int sort_twice) {

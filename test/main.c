@@ -1,6 +1,9 @@
 #include <stdio.h>
 
 #include "tests.h"
+#ifdef BONUS_TESTS
+#include "tests_bonus.h"
+#endif
 
 static size_t run_all_tests(void) {
     size_t errors = 0;

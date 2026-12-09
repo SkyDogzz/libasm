@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "tests.h"
+#include "tests_bonus.h"
 #include "common.h"
 
 static size_t remove_if_free_calls;

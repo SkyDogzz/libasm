@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-#include "tests.h"
+#include "tests_bonus.h"
 
 size_t run_ft_list_size(void) {
     int values[] = {10, 20, 30};

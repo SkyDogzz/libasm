@@ -2,7 +2,7 @@
 #define LIBASM_TEST_COMMON_H
 
 #include <stddef.h>
-#include "libasm.h"
+#include "libasm_bonus.h"
 
 int compare_int_data(void* left, void* right);
 int compare_null_as_zero(void* left, void* right);
